@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LA CABAÑA - Menú del Día</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Bebas+Neue&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Widget del Carrito (inicialmente oculto) -->
+    <div id="cart-widget" class="cart-widget">
+        <div class="cart-header">
+            <h3>🛒 Tu Pedido</h3>
+            <span id="cart-total">BS 0</span>
+        </div>
+        <div id="cart-items" class="cart-items">
+            <!-- Los items del carrito aparecerán aquí -->
+        </div>
+    </div>
+
+    <div class="menu-container">
+        <header class="header">
+            <p class="logo-resto">COCINA BOLIVIA</p> 
+            <h1>LA CABAÑA</h1>
+            <h2>Menu del día</h2>
+        </header>
+
+        <div class="menu-grid">
+            <div class="menu-item">
+                <img src="trucha frita.jpg" alt="Plato de Trucha" class="dish-image">
+                <div class="menu-item-content">
+                    <p class="dish-name">TRUCHA</p>
+                    <span class="price-tag">BS 30</span>
+                    <button class="add-to-cart" data-precio="30" data-nombre="TRUCHA">Añadir al Pedido</button>
+                </div>
+            </div>
+
+            <div class="menu-item">
+                <img src="cono-chicharron-ranchero.jpg" alt="Plato de Salchipapa" class="dish-image">
+                <div class="menu-item-content">
+                    <p class="dish-name">SALCHIPAPA CONO</p>
+                    <span class="price-tag">BS 10</span>
+                    <button class="add-to-cart" data-precio="10" data-nombre="SALCHIPAPA CONO">Añadir al Pedido</button>
+                </div>
+            </div>
+
+            <div class="menu-item">
+                <img src="WEB-PARRILLADA-OK-EL-PORTENO-2023-1080x675.jpg" alt="Plato de Parrillada" class="dish-image">
+                <div class="menu-item-content">
+                    <p class="dish-name">PARRILLADA</p>
+                    <span class="price-tag">BS 50</span>
+                    <button class="add-to-cart" data-precio="50" data-nombre="PARRILLADA">Añadir al Pedido</button>
+                </div>
+            </div>
+
+            <div class="menu-item">
+                <img src="pollo-frito-crujiente.jpg" alt="pollo-frito-crujiente" class="dish-image">
+                <div class="menu-item-content">
+                    <p class="dish-name">POLLO FRITO</p>
+                    <span class="price-tag">BS 25</span>
+                    <button class="add-to-cart" data-precio="25" data-nombre="POLLO FRITO">Añadir al Pedido</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Área del total del pedido -->
+        <div class="order-summary">
+            <div id="resumen-total" class="total-display">Total: BS 0</div>
+            <button id="confirm-order" class="confirm-btn">Confirmar Pedido por WhatsApp</button>
+        </div>
+
+        <footer class="footer">
+            <div class="take-out-box">
+                INFORMACION Y RESERVAS
+            </div>
+            <div class="contact-info">
+                <a href="https://wa.me/59174851640">📞 +591 74851640</a>
+                <a href="https://maps.google.com/?q=Av. las americas">📍 Av. las americas</a>
+            </div>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

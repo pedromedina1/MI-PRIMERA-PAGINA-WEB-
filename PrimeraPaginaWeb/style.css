@@ -1,0 +1,337 @@
+/* Google Fonts para diseño moderno */
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Roboto:wght@400;700&display=swap');
+
+/* Estilos generales para el cuerpo de la página */
+body {
+    font-family: 'Roboto', sans-serif;
+    background-color: #82eef0;
+    margin: 0;
+    padding: 0;
+}
+
+.menu-container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* Estilos para la cabecera de la página */
+.header {
+    text-align: center;
+    background-color: hsla(214, 79%, 54%, 0.919);
+    color: white;
+    padding: 25px 20px;
+    font-family: 'Playfair Display', serif;
+}
+
+.logo-resto {
+    font-family: 'Roboto', sans-serif;
+    font-size: 1.2rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    opacity: 0.9;
+}
+
+.header h1 {
+    font-size: 3rem;
+    font-weight: 700;
+    margin: 10px 0;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+}
+
+.header h2 {
+    font-family: 'Roboto', sans-serif;
+    font-size: 1.5rem;
+    font-weight: 400;
+    margin-top: 5px;
+    opacity: 0.9;
+    letter-spacing: 1px;
+}
+
+/* Contenedor principal del menú usando CSS Grid - MATRIZ 2x2 */
+.menu-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+    padding: 30px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* Estilos para cada ítem del menú */
+.menu-item {
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    text-align: center;
+    padding: 0;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+.menu-item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+}
+
+/* Asegurar que las imágenes se muestren correctamente */
+.dish-image {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    display: block;
+}
+
+/* Contenedor para el contenido del menú */
+.menu-item-content {
+    padding: 15px;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.dish-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: #333;
+    margin: 10px 0;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.price-tag {
+    font-family: 'Roboto', sans-serif;
+    font-weight: bold;
+    font-size: 1.4rem;
+    color: #47d420;
+    margin: 10px 0;
+}
+
+/* Botón Añadir al Pedido */
+.add-to-cart {
+    background: #47d420;
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 25px;
+    font-family: 'Roboto', sans-serif;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 10px;
+    width: 100%;
+    transition: all 0.3s ease;
+}
+
+.add-to-cart:hover {
+    background: #3bb018;
+    transform: scale(1.05);
+}
+
+/* Efecto visual al añadir al carrito */
+.clase-resaltada {
+    animation: resaltar 0.5s ease;
+    box-shadow: 0 0 20px rgba(71, 212, 32, 0.5);
+}
+
+@keyframes resaltar {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+    100% { transform: scale(1); }
+}
+
+/* Widget del Carrito Flotante */
+.cart-widget {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+    padding: 15px;
+    z-index: 1000;
+    min-width: 250px;
+    opacity: 0;
+    transform: translateY(-20px);
+    transition: all 0.3s ease;
+    display: none;
+}
+
+.cart-widget.mostrar {
+    opacity: 1;
+    transform: translateY(0);
+    display: block;
+}
+
+.cart-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2px solid #f0f0f0;
+    padding-bottom: 10px;
+    margin-bottom: 10px;
+}
+
+.cart-header h3 {
+    margin: 0;
+    color: #333;
+    font-family: 'Roboto', sans-serif;
+}
+
+#cart-total {
+    font-weight: bold;
+    color: #47d420;
+    font-size: 1.2rem;
+}
+
+.cart-items {
+    max-height: 200px;
+    overflow-y: auto;
+}
+
+.cart-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 5px 0;
+    border-bottom: 1px solid #f0f0f0;
+    font-family: 'Roboto', sans-serif;
+}
+
+.cart-item:last-child {
+    border-bottom: none;
+}
+
+/* Resumen del pedido en la parte inferior */
+.order-summary {
+    background: white;
+    padding: 20px;
+    margin: 20px;
+    border-radius: 15px;
+    text-align: center;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+.total-display {
+    font-size: 1.8rem;
+    font-weight: bold;
+    color: #47d420;
+    margin-bottom: 15px;
+    font-family: 'Roboto', sans-serif;
+}
+
+.confirm-btn {
+    background: #47d420;
+    color: white;
+    border: none;
+    padding: 15px 30px;
+    border-radius: 25px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-family: 'Roboto', sans-serif;
+}
+
+.confirm-btn:hover {
+    background: #3bb018;
+    transform: scale(1.05);
+}
+
+/* Estilos para el footer */
+.footer {
+    background-color: hsla(214, 79%, 54%, 0.919);
+    color: white;
+    padding: 25px 20px;
+    text-align: center;
+    font-family: 'Roboto', sans-serif;
+}
+
+.take-out-box {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    font-weight: 700;
+    margin-bottom: 15px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.contact-info {
+    font-size: 1.1rem;
+}
+
+.contact-info a {
+    color: white;
+    text-decoration: none;
+    display: block;
+    margin: 8px 0;
+    transition: opacity 0.3s ease;
+}
+
+.contact-info a:hover {
+    opacity: 0.8;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .menu-grid {
+        grid-template-columns: 1fr;
+        padding: 20px;
+        gap: 20px;
+    }
+    
+    .header h1 {
+        font-size: 2.2rem;
+    }
+    
+    .header h2 {
+        font-size: 1.3rem;
+    }
+    
+    .dish-name {
+        font-size: 1.4rem;
+    }
+    
+    .logo-resto {
+        font-size: 1rem;
+    }
+    
+    .cart-widget {
+        position: fixed;
+        top: auto;
+        bottom: 20px;
+        right: 20px;
+        left: 20px;
+        min-width: auto;
+    }
+}
+
+@media (max-width: 480px) {
+    .header {
+        padding: 20px 15px;
+    }
+    
+    .header h1 {
+        font-size: 1.8rem;
+    }
+    
+    .menu-grid {
+        padding: 15px;
+        gap: 15px;
+    }
+    
+    .footer {
+        padding: 20px 15px;
+    }
+    
+    .order-summary {
+        margin: 15px;
+        padding: 15px;
+    }
+}
